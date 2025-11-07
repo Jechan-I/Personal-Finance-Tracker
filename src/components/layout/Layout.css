@@ -1,0 +1,75 @@
+/* Header */
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  background-color: var(--color-background-secondary);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing-lg);
+  z-index: 1000;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-brand {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.header-controls {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+/* Sidebar */
+.app-sidebar {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  background-color: var(--color-background-secondary);
+  border-right: 1px solid var(--color-border);
+  padding: var(--spacing-lg) 0;
+  z-index: 900;
+  transition: transform 0.3s ease;
+}
+
+.app-sidebar ul {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-sidebar a {
+  display: block;
+  padding: var(--spacing-md) var(--spacing-lg);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  border-left: 4px solid transparent;
+}
+
+.app-sidebar a:hover {
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+.app-sidebar a.active {
+  color: var(--color-primary);
+  border-left-color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* Responsive: Hide sidebar and show a toggle */
+@media (max-width: 768px) {
+  .app-sidebar {
+    transform: translateX(-100%);
+    /* Add 'show' class with JS to transform: translateX(0) */
+  }
+
+  /* We'd need a hamburger menu in Header and JS to toggle */
+  /* For simplicity, we'll just remove the margin in App.css */
+}
